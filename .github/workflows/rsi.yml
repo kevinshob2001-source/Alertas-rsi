@@ -1,0 +1,30 @@
+name: Alertas RSI
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Solo enviar una notificación de prueba'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  rsi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/cache@v4
+        with:
+          path: state.json
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+      - name: Revisar RSI
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: node alert.mjs ${{ inputs.prueba && '--test' || '' }}
