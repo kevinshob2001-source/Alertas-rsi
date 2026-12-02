@@ -1,0 +1,22 @@
+{
+  "sobrecompra": 70,
+  "sobreventa": 30,
+  "temporalidades": ["1h", "4h", "1d"],
+  "ventana_minutos": 90,
+  "simbolos": {
+    "BTCUSDT": "BTC",
+    "XAUUSDT": "ORO",
+    "XAGUSDT": "PLATA",
+    "NVDAUSDT": "NVDA",
+    "METAUSDT": "META",
+    "INTCUSDT": "INTEL",
+    "AMDUSDT": "AMD",
+    "TSLAUSDT": "TSLA",
+    "SPCXUSDT": "SPCX",
+    "COINUSDT": "COIN",
+    "CRCLUSDT": "CRCL",
+    "GOOGLUSDT": "GOOGLE",
+    "MSFTUSDT": "MSFT",
+    "AMZNUSDT": "AMZN"
+  }
+}
